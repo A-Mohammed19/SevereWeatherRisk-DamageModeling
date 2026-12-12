@@ -17,6 +17,8 @@ The work lives in one notebook, `project.ipynb`. Raw NOAA files, Census ACS tabl
 
 [Watch the demo on YouTube](https://youtu.be/5rGhhN0zPkY)
 
+Second Demo video: https://youtu.be/CTVMNJ9Grfk
+
 
 ## Start here: the basics
 
