@@ -19,6 +19,10 @@ The work lives in one notebook, `project.ipynb`. Raw NOAA files, Census ACS tabl
 
 Second Demo video: https://youtu.be/CTVMNJ9Grfk
 
+## Folder Structure
+Raw NOAA files, cleaned tables, census extracts, and joblibs all sit in dataSciProject/. We tried splitting the three source types (details, fatalities, locations) and the three outputs (storms_processed.csv, events_with_census.csv, high-damage scores) into separate folders. That broke the notebook: DATA_DIR is set in section 1 and copied as a fallback in 14b–19, load_storm_table globs that one directory, unzip writes the .csv next to the .gz, and train_high_damage.py downloads 2020–2024 into the same place. After a split, some cells still read the old paths, 14d wrote new files to the root, and a 1–12 rerun mixed later years into the 2009–2019 training table.
+
+We kept one data folder on purpose. Years are separated in code (TRAIN_YEARS 2009–2019 in section 2; section 14d loads 2020–2024 on its own), not by directory.
 
 ## Start here: the basics
 
