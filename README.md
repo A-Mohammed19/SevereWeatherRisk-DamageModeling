@@ -284,37 +284,6 @@ Storm Events is **not** a complete weather census. An event appears because an N
 
 ---
 
-## Repository layout
-
-```
-dat-sci-project/
-  project.ipynb              # entire pipeline
-  README.md                  # this file
-  CHEATSHEET.md              # oral-defense Q&A
-  dataSciProject/
-    StormEvents_*.csv.gz     # NOAA dumps (details/locations 2009–2024; fatalities 2009–2019)
-    StormEvents_*.csv        # unzipped copies
-    storms_processed.csv     # cleaned 2009–2019 join (do not rebuild after adding 2020–2024 files)
-    events_with_census.csv   # 2009–2019 one row per EVENT_ID + ACS (model table)
-    census_county_acs.csv
-    census_state_acs.csv
-    county_centroids.csv
-    nws_zone_centroids.csv
-    nws_zones/               # shapefile extract
-    high_damage_test_2020_2024.csv   # scored 2020–2024 events + p_high_damage
-    high_damage_metrics.json         # holdout and future-test metrics
-    models/
-      point_damage.joblib         # hurdle classifier + regressor for storms with lat/lon
-      zone_damage.joblib          # same, for forecast-zone storms without points
-      point_fatality.joblib       # same hurdle, target = DEATHS, point storms
-      zone_fatality.joblib        # same hurdle, target = DEATHS, zone storms
-      point_high_damage.joblib    # P(DAMAGE_TOTAL >= $10k), point storms
-      zone_high_damage.joblib     # same, forecast-zone storms
-  train_high_damage.py       # train high-damage models and score extra NOAA years
-```
-
----
-
 ## How to run it
 
 Use the project virtual environment (`.venv`, Python 3.14) as the notebook kernel.
