@@ -23,28 +23,6 @@ Second Demo video: https://youtu.be/CTVMNJ9Grfk
 Raw NOAA files, cleaned tables, census extracts, and joblibs all sit in dataSciProject/. We tried splitting the three source types (details, fatalities, locations) and the three outputs (storms_processed.csv, events_with_census.csv, high-damage scores) into separate folders. That broke the notebook: DATA_DIR is set in section 1 and copied as a fallback in 14b–19, load_storm_table globs that one directory, unzip writes the .csv next to the .gz, and train_high_damage.py downloads 2020–2024 into the same place. After a split, some cells still read the old paths, 14d wrote new files to the root, and a 1–12 rerun mixed later years into the 2009–2019 training table.
 
 We kept one data folder on purpose. Years are separated in code (TRAIN_YEARS 2009–2019 in section 2; section 14d loads 2020–2024 on its own), not by directory.
-project.ipynb              # entire pipeline
-  README.md                  # this file
-  dataSciProject/
-    StormEvents*.csv.gz     # NOAA dumps (details/locations 2009–2024; fatalities 2009–2019)
-    StormEvents*.csv        # unzipped copies
-    storms_processed.csv     # cleaned 2009–2019 join (do not rebuild after adding 2020–2024 files)
-    events_with_census.csv   # 2009–2019 one row per EVENT_ID + ACS (model table)
-    census_county_acs.csv
-    census_state_acs.csv
-    county_centroids.csv
-    nws_zone_centroids.csv
-    nws_zones/               # shapefile extract
-    high_damage_test_2020_2024.csv   # scored 2020–2024 events + p_high_damage
-    high_damage_metrics.json         # holdout and future-test metrics
-    models/
-      point_damage.joblib         # hurdle classifier + regressor for storms with lat/lon
-      zone_damage.joblib          # same, for forecast-zone storms without points
-      point_fatality.joblib       # same hurdle, target = DEATHS, point storms
-      zone_fatality.joblib        # same hurdle, target = DEATHS, zone storms
-      point_high_damage.joblib    # P(DAMAGE_TOTAL >= $10k), point storms
-      zone_high_damage.joblib     # same, forecast-zone storms
-  train_high_damage.py       # train high-damage models and score extra NOAA years
 
 ## Start here: the basics
 
